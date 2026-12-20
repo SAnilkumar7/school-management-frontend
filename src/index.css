@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #FAF8F4;
+  --color-ivory-muted: #F3EFE7;
+  --color-navy-950: #151D30;
+  --color-navy-900: #1D3566;
+  --color-navy-800: #27447D;
+  --color-gold-500: #C4934E;
+  --color-gold-600: #B1823F;
+  --color-ink: #141926;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F4;
+    color: #141926;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    background-color: #FAF8F4;
+    color: #141926;
+  }
+}
+
+.heading-gradient {
+  background: linear-gradient(90deg, #1D3566 0%, #4E6083 45%, #C4934E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.editorial-card {
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 24px -6px rgba(20, 25, 38, 0.06);
+  border: 1px solid rgba(20, 25, 38, 0.05);
+}
+
+.editorial-card-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -8px rgba(20, 25, 38, 0.11);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-card-hover,
+  .editorial-card-hover:hover {
+    transition: none;
+    transform: none;
+  }
+}
